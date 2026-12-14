@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 246 245 255;
+    --surface: 255 255 255;
+    --surface-subtle: 237 235 255;
+    --brand-panel: 23 22 58;
+    --primary: 67 56 202;
+    --primary-hover: 55 48 163;
+    --primary-soft: 237 235 255;
+    --text-primary: 23 22 58;
+    --text-muted: 97 95 133;
+    --text-on-primary: 255 255 255;
+    --text-on-danger: 255 255 255;
+    --brand-accent: 165 160 255;
+    --route-line: 14 165 233;
+    --destination-pin: 249 115 22;
+    --status-success: 22 163 74;
+    --status-success-bg: 220 252 231;
+    --status-warning: 245 158 11;
+    --status-warning-bg: 254 243 199;
+    --status-danger: 199 60 66;
+    --status-danger-hover: 169 44 51;
+    --status-danger-bg: 253 232 233;
+    --neutral-50: 246 245 255;
+    --neutral-100: 237 235 255;
+    --neutral-200: 230 228 245;
+    --neutral-300: 215 214 236;
+    --neutral-400: 160 157 183;
+    --neutral-500: 97 95 133;
+    --neutral-600: 78 76 112;
+    --neutral-700: 53 52 88;
+    --neutral-800: 32 31 65;
+    --neutral-900: 23 22 58;
+    --map-floor: 255 255 255;
+    --map-grid: 237 235 255;
+    --map-room-clinical: 246 245 255;
+    --map-room-service: 237 235 255;
+    --map-room-circulation: 250 250 255;
+    --map-room-core: 224 231 255;
+    --map-room-entrance: 224 231 255;
+    --map-outline: 215 214 236;
+    --map-muted: 97 95 133;
+    --map-edge: 160 157 183;
+    --map-start: 37 99 235;
+    --map-start-text: 255 255 255;
+    --map-destination-text: 16 15 43;
+    --map-panel-text: 255 255 255;
+    color-scheme: light;
+  }
+
+  :root[data-theme='dark'] {
+    --background: 16 15 43;
+    --surface: 26 25 65;
+    --surface-subtle: 39 37 106;
+    --brand-panel: 16 15 43;
+    --primary: 165 160 255;
+    --primary-hover: 139 134 245;
+    --primary-soft: 39 37 106;
+    --text-primary: 236 235 255;
+    --text-muted: 169 166 214;
+    --text-on-primary: 16 15 43;
+    --text-on-danger: 16 15 43;
+    --brand-accent: 165 160 255;
+    --route-line: 56 189 248;
+    --destination-pin: 251 146 60;
+    --status-success: 74 222 128;
+    --status-success-bg: 20 83 45;
+    --status-warning: 251 191 36;
+    --status-warning-bg: 120 53 15;
+    --status-danger: 228 106 112;
+    --status-danger-hover: 241 129 135;
+    --status-danger-bg: 66 31 42;
+    --neutral-50: 16 15 43;
+    --neutral-100: 26 25 65;
+    --neutral-200: 44 42 94;
+    --neutral-300: 65 63 118;
+    --neutral-400: 136 133 183;
+    --neutral-500: 169 166 214;
+    --neutral-600: 189 187 228;
+    --neutral-700: 212 211 242;
+    --neutral-800: 230 229 252;
+    --neutral-900: 236 235 255;
+    --map-floor: 26 25 65;
+    --map-grid: 44 42 94;
+    --map-room-clinical: 31 30 78;
+    --map-room-service: 39 37 106;
+    --map-room-circulation: 26 25 65;
+    --map-room-core: 39 37 106;
+    --map-room-entrance: 44 42 94;
+    --map-outline: 65 63 118;
+    --map-muted: 169 166 214;
+    --map-edge: 136 133 183;
+    --map-start: 56 189 248;
+    --map-start-text: 16 15 43;
+    --map-destination-text: 16 15 43;
+    --map-panel-text: 236 235 255;
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface-muted font-sans text-brand-ink antialiased;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: rgb(var(--primary-soft) / 0.8);
+    color: rgb(var(--text-primary) / 1);
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-2 ring-brand-pine ring-offset-2 ring-offset-surface;
+  }
+
+  input[type='checkbox'],
+  input[type='radio'] {
+    accent-color: rgb(var(--primary) / 1);
+  }
+}
+
+@layer utilities {
+  .animate-dash {
+    stroke-dasharray: 8 6;
+    animation: dash-flow 1.2s linear infinite;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--neutral-300) / 1) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background-color: rgb(var(--neutral-300) / 1);
+  }
+
+  :root[data-theme='dark'] [class~='bg-white'] {
+    background-color: rgb(var(--surface) / 1);
+  }
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,400 @@
+import type { FloorNumber } from '@/types/graph';
+
+export type PlanRoomKind =
+  | 'clinical'
+  | 'service'
+  | 'circulation'
+  | 'core'
+  | 'entrance';
+
+export interface PlanRoom {
+  id: string;
+  name: string;
+  number?: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  kind: PlanRoomKind;
+}
+
+export interface FloorPlan {
+  floor: FloorNumber;
+  title: string;
+  subtitle: string;
+  rooms: PlanRoom[];
+}
+
+/**
+ * Original DEMO hospital floor plans.
+ *
+ * Each floor uses the same 1000 x 560 coordinate space and the same structural
+ * cores so vertical routes line up. Rooms are intentionally schematic: this is
+ * a sample teaching layout, not a real hospital drawing.
+ */
+export const HOSPITAL_FLOOR_PLANS: Record<FloorNumber, FloorPlan> = {
+  1: {
+    floor: 1,
+    title: 'Ground Floor',
+    subtitle: 'Entrance · Reception · Emergency · OPD · Pharmacy',
+    rooms: [
+      {
+        id: 'F1-P-ENTRANCE',
+        name: 'Main Entrance',
+        number: 'G-00',
+        x: 40,
+        y: 260,
+        width: 100,
+        height: 100,
+        kind: 'entrance',
+      },
+      {
+        id: 'F1-P-RECEPTION',
+        name: 'Reception',
+        number: 'G-01',
+        x: 140,
+        y: 360,
+        width: 140,
+        height: 140,
+        kind: 'service',
+      },
+      {
+        id: 'F1-P-WAITING',
+        name: 'Waiting Area',
+        number: 'G-02',
+        x: 140,
+        y: 120,
+        width: 140,
+        height: 140,
+        kind: 'service',
+      },
+      {
+        id: 'F1-P-ER',
+        name: 'Emergency',
+        number: 'G-03',
+        x: 300,
+        y: 120,
+        width: 160,
+        height: 140,
+        kind: 'clinical',
+      },
+      {
+        id: 'F1-P-OPD',
+        name: 'OPD Clinics',
+        number: 'G-04',
+        x: 480,
+        y: 120,
+        width: 160,
+        height: 140,
+        kind: 'clinical',
+      },
+      {
+        id: 'F1-P-PHARMACY',
+        name: 'Pharmacy',
+        number: 'G-05',
+        x: 300,
+        y: 360,
+        width: 160,
+        height: 140,
+        kind: 'clinical',
+      },
+      {
+        id: 'F1-P-WASHROOM',
+        name: 'Washrooms',
+        number: 'G-06',
+        x: 480,
+        y: 360,
+        width: 100,
+        height: 140,
+        kind: 'service',
+      },
+      {
+        id: 'F1-P-CORRIDOR',
+        name: 'Main Corridor',
+        x: 140,
+        y: 280,
+        width: 560,
+        height: 60,
+        kind: 'circulation',
+      },
+      {
+        id: 'F1-P-ELEVATOR',
+        name: 'Elevators',
+        number: 'CORE',
+        x: 700,
+        y: 260,
+        width: 80,
+        height: 100,
+        kind: 'core',
+      },
+      {
+        id: 'F1-P-STAIRS',
+        name: 'Stairs',
+        number: 'CORE',
+        x: 820,
+        y: 260,
+        width: 80,
+        height: 100,
+        kind: 'core',
+      },
+    ],
+  },
+  2: {
+    floor: 2,
+    title: 'First Floor',
+    subtitle: 'Laboratory · Imaging · ICU step-down · Consultation rooms',
+    rooms: [
+      {
+        id: 'F2-P-LAB',
+        name: 'Laboratory',
+        number: '1-01',
+        x: 140,
+        y: 120,
+        width: 140,
+        height: 140,
+        kind: 'clinical',
+      },
+      {
+        id: 'F2-P-RADIOLOGY',
+        name: 'Radiology',
+        number: '1-02',
+        x: 300,
+        y: 120,
+        width: 160,
+        height: 140,
+        kind: 'clinical',
+      },
+      {
+        id: 'F2-P-CONSULT-1',
+        name: 'Consult 201',
+        number: '1-03',
+        x: 480,
+        y: 120,
+        width: 100,
+        height: 140,
+        kind: 'clinical',
+      },
+      {
+        id: 'F2-P-CONSULT-2',
+        name: 'Consult 202',
+        number: '1-04',
+        x: 600,
+        y: 120,
+        width: 100,
+        height: 140,
+        kind: 'clinical',
+      },
+      {
+        id: 'F2-P-ICU',
+        name: 'ICU Step-Down',
+        number: '1-05',
+        x: 140,
+        y: 360,
+        width: 160,
+        height: 140,
+        kind: 'clinical',
+      },
+      {
+        id: 'F2-P-NURSE',
+        name: 'Nursing Station',
+        number: '1-06',
+        x: 320,
+        y: 360,
+        width: 140,
+        height: 140,
+        kind: 'service',
+      },
+      {
+        id: 'F2-P-CONSULT-3',
+        name: 'Consult 203',
+        number: '1-07',
+        x: 480,
+        y: 360,
+        width: 100,
+        height: 140,
+        kind: 'clinical',
+      },
+      {
+        id: 'F2-P-WASHROOM',
+        name: 'Washrooms',
+        number: '1-08',
+        x: 600,
+        y: 360,
+        width: 80,
+        height: 140,
+        kind: 'service',
+      },
+      {
+        id: 'F2-P-WAITING',
+        name: 'Waiting',
+        number: '1-09',
+        x: 700,
+        y: 360,
+        width: 100,
+        height: 140,
+        kind: 'service',
+      },
+      {
+        id: 'F2-P-CORRIDOR',
+        name: 'Diagnostics Corridor',
+        x: 140,
+        y: 280,
+        width: 560,
+        height: 60,
+        kind: 'circulation',
+      },
+      {
+        id: 'F2-P-ELEVATOR',
+        name: 'Elevators',
+        number: 'CORE',
+        x: 700,
+        y: 260,
+        width: 80,
+        height: 100,
+        kind: 'core',
+      },
+      {
+        id: 'F2-P-STAIRS',
+        name: 'Stairs',
+        number: 'CORE',
+        x: 820,
+        y: 260,
+        width: 80,
+        height: 100,
+        kind: 'core',
+      },
+    ],
+  },
+  3: {
+    floor: 3,
+    title: 'Second Floor',
+    subtitle: 'ICU · Cardiology · General wards · Patient rooms · Staff facilities',
+    rooms: [
+      {
+        id: 'F3-P-ICU',
+        name: 'Intensive Care',
+        number: '2-01',
+        x: 140,
+        y: 120,
+        width: 160,
+        height: 140,
+        kind: 'clinical',
+      },
+      {
+        id: 'F3-P-CARDIO',
+        name: 'Cardiology',
+        number: '2-02',
+        x: 320,
+        y: 120,
+        width: 140,
+        height: 140,
+        kind: 'clinical',
+      },
+      {
+        id: 'F3-P-STAFF',
+        name: 'Staff Facilities',
+        number: '2-03',
+        x: 480,
+        y: 120,
+        width: 140,
+        height: 140,
+        kind: 'service',
+      },
+      {
+        id: 'F3-P-WASHROOM',
+        name: 'Washrooms',
+        number: '2-04',
+        x: 640,
+        y: 120,
+        width: 60,
+        height: 140,
+        kind: 'service',
+      },
+      {
+        id: 'F3-P-SURGERY',
+        name: 'Surgical Recovery',
+        number: '2-05',
+        x: 140,
+        y: 360,
+        width: 140,
+        height: 140,
+        kind: 'clinical',
+      },
+      {
+        id: 'F3-P-WARD-A',
+        name: 'General Ward A',
+        number: '2-06',
+        x: 300,
+        y: 360,
+        width: 160,
+        height: 140,
+        kind: 'clinical',
+      },
+      {
+        id: 'F3-P-PATIENT',
+        name: 'Patient Rooms 301–304',
+        number: '2-07',
+        x: 480,
+        y: 360,
+        width: 140,
+        height: 140,
+        kind: 'clinical',
+      },
+      {
+        id: 'F3-P-NURSE',
+        name: 'Nursing Station',
+        number: '2-08',
+        x: 640,
+        y: 360,
+        width: 120,
+        height: 140,
+        kind: 'service',
+      },
+      {
+        id: 'F3-P-WARD-B',
+        name: 'General Ward B',
+        number: '2-09',
+        x: 780,
+        y: 360,
+        width: 140,
+        height: 140,
+        kind: 'clinical',
+      },
+      {
+        id: 'F3-P-CORRIDOR',
+        name: 'Ward Corridor',
+        x: 140,
+        y: 280,
+        width: 640,
+        height: 60,
+        kind: 'circulation',
+      },
+      {
+        id: 'F3-P-ELEVATOR',
+        name: 'Elevators',
+        number: 'CORE',
+        x: 700,
+        y: 260,
+        width: 80,
+        height: 100,
+        kind: 'core',
+      },
+      {
+        id: 'F3-P-STAIRS',
+        name: 'Stairs',
+        number: 'CORE',
+        x: 820,
+        y: 260,
+        width: 80,
+        height: 100,
+        kind: 'core',
+      },
+    ],
+  },
+};
+
+export const FLOOR_PLAN_LABELS: Record<FloorNumber, string> = {
+  1: 'Ground Floor',
+  2: 'First Floor',
+  3: 'Second Floor',
+};

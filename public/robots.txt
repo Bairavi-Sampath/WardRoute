@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /doctor
+Disallow: /staff
+Disallow: /maintenance
